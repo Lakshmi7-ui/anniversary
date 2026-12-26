@@ -1,0 +1,1067 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Beautiful Journey ❤️</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Great+Vibes&family=Manrope:wght@300;400;500&display=swap');
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #071426;
+    color: #fff8ed;
+    font-family: 'Manrope', sans-serif;
+    overflow-x: hidden;
+}
+
+.scene {
+    min-height: 100vh;
+    display: none;
+    position: relative;
+    overflow: hidden;
+    padding: 50px;
+    align-items: center;
+    justify-content: center;
+}
+
+.scene.active {
+    display: flex;
+    animation: fadeIn 1s ease;
+}
+
+@keyframes fadeIn {
+    from {opacity: 0; transform: translateY(12px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+
+/* STAR BACKGROUND */
+
+.stars {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-image:
+        radial-gradient(1px 1px at 8% 18%, white 98%, transparent),
+        radial-gradient(1px 1px at 22% 76%, white 98%, transparent),
+        radial-gradient(2px 2px at 40% 32%, white 98%, transparent),
+        radial-gradient(1px 1px at 61% 14%, white 98%, transparent),
+        radial-gradient(1px 1px at 77% 68%, white 98%, transparent),
+        radial-gradient(2px 2px at 91% 39%, white 98%, transparent);
+    background-size: 380px 310px;
+    animation: twinkle 4s infinite alternate;
+}
+
+@keyframes twinkle {
+    from {opacity: .2;}
+    to {opacity: 1;}
+}
+
+/* MOON */
+
+.moon {
+    position: absolute;
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    right: 12%;
+    top: 9%;
+    background: radial-gradient(circle at 32% 30%, #fffdf1, #dce5ed 52%, #aab9ca 75%);
+    box-shadow: 0 0 45px #cbd9ee55, 0 0 110px #9eb9df33;
+}
+
+.moon::after {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: #09172a;
+    transform: translate(23px, -8px);
+}
+
+/* COMMON CONTENT */
+
+.hero, .content {
+    text-align: center;
+    width: 100%;
+    max-width: 1000px;
+    z-index: 2;
+}
+
+.eyebrow {
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    font-size: 12px;
+    color: #c4d2e2;
+}
+
+h1, h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 400;
+}
+
+.hero h1 {
+    font-size: 90px;
+    margin: 20px 0;
+}
+
+.subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    color: #d6ddeb;
+}
+
+.heart-button {
+    border: none;
+    background: transparent;
+    color: #f2a9c0;
+    font-size: 85px;
+    cursor: pointer;
+    margin-top: 35px;
+    animation: heartbeat 1.25s infinite;
+    filter: drop-shadow(0 0 15px #ed9dbb88);
+}
+
+@keyframes heartbeat {
+    0%, 100% {transform: scale(1);}
+    14% {transform: scale(1.17);}
+    28% {transform: scale(1);}
+    42% {transform: scale(1.1);}
+}
+
+.hint {
+    font-size: 13px;
+    color: #aebed1;
+}
+
+.content h2 {
+    font-size: 65px;
+    margin: 10px 0;
+}
+
+.lead {
+    color: #c5d2e1;
+    line-height: 1.8;
+    max-width: 650px;
+    margin: 0 auto 28px;
+}
+
+.topline {
+    position: absolute;
+    top: 25px;
+    left: 0;
+    right: 0;
+    text-align: center;
+    color: #aebed1;
+    font-size: 12px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+}
+
+/* SCENE 2 - MEMORIES */
+
+.memories {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin: 30px auto;
+    max-width: 850px;
+}
+
+.memory {
+    min-height: 230px;
+    border: 1px solid #c5d4e433;
+    border-radius: 18px;
+    background: linear-gradient(145deg, #ffffff12, #ffffff04);
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 18px 45px #0003;
+}
+
+.memory img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.placeholder {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    color: #d9e3ee;
+}
+
+.memory small {
+    color: #aabbd0;
+    margin-top: 12px;
+}
+
+.linkedin {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: white;
+    text-decoration: none;
+    background: #0a66c2;
+    border-radius: 7px;
+    padding: 9px 13px;
+    font-weight: 700;
+}
+
+/* SHOOTING STARS */
+
+.shooting {
+    position: absolute;
+    width: 130px;
+    height: 2px;
+    background: linear-gradient(90deg, white, transparent);
+    transform: rotate(-35deg);
+    opacity: 0;
+    animation: shoot 5s linear infinite;
+}
+
+.shooting:nth-child(2) {
+    top: 18%;
+    left: 12%;
+    animation-delay: 1s;
+}
+
+.shooting:nth-child(3) {
+    top: 38%;
+    right: 8%;
+    animation-delay: 3s;
+}
+
+.shooting:nth-child(4) {
+    bottom: 22%;
+    left: 35%;
+    animation-delay: 4s;
+}
+
+@keyframes shoot {
+    0% {opacity: 0; transform: translate(0,0) rotate(-35deg);}
+    8% {opacity: 1;}
+    30% {opacity: 0; transform: translate(180px,110px) rotate(-35deg);}
+    100% {opacity: 0;}
+}
+
+/* SCENE 3 - CAKE */
+
+.cake-wrap {
+    width: 430px;
+    margin: 20px auto;
+    cursor: pointer;
+    filter: drop-shadow(0 22px 28px #0008);
+}
+
+.cake {
+    position: relative;
+    height: 230px;
+    transition: transform 1s;
+}
+
+.cake-top {
+    position: absolute;
+    left: 10%;
+    right: 10%;
+    top: 22px;
+    height: 90px;
+    border-radius: 50%;
+    background: radial-gradient(ellipse at 50% 30%, #fff2e8, #e7b6c0 65%, #b9768d);
+    border: 5px solid #f5dce0;
+    z-index: 3;
+}
+
+.cake-middle {
+    position: absolute;
+    left: 10%;
+    right: 10%;
+    top: 67px;
+    height: 105px;
+    background: linear-gradient(90deg, #8e526b, #e5a6b7 35%, #a45e78 70%, #77425c);
+    border-radius: 0 0 24px 24px;
+    z-index: 2;
+}
+
+.cake-bottom {
+    position: absolute;
+    left: 4%;
+    right: 4%;
+    top: 145px;
+    height: 70px;
+    border-radius: 0 0 50% 50%;
+    background: linear-gradient(90deg, #9b5e76, #f0bdc9 45%, #98546e);
+    z-index: 1;
+}
+
+.icing {
+    position: absolute;
+    left: 10%;
+    right: 10%;
+    top: 88px;
+    height: 26px;
+    border-radius: 0 0 50% 50%;
+    background: #fff0e9;
+    z-index: 4;
+}
+
+.candle {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    height: 50px;
+    width: 9px;
+    background: repeating-linear-gradient(45deg, #fff, #fff 5px, #e5a8b8 5px, #e5a8b8 10px);
+    z-index: 5;
+    border-radius: 4px;
+}
+
+.flame {
+    position: absolute;
+    top: -20px;
+    left: -5px;
+    width: 19px;
+    height: 25px;
+    background: radial-gradient(ellipse at 50% 70%, #fff6b5, #ffb45c 55%, transparent 70%);
+    border-radius: 50%;
+    animation: flicker .5s infinite alternate;
+}
+
+@keyframes flicker {
+    to {transform: scale(.82) rotate(5deg);}
+}
+
+.cake.cut .cake-middle {
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 70% 100%, 52% 40%, 30% 100%, 0 100%);
+}
+
+.cake.cut {
+    transform: scale(.97) rotate(-1deg);
+}
+
+.cutter {
+    border: 1px solid #d7c7ad;
+    background: #ffffff12;
+    color: #fff8ed;
+    padding: 12px 22px;
+    border-radius: 999px;
+    cursor: pointer;
+}
+
+/* SCENE 4 - LETTER */
+
+.letter-scene {
+    background: radial-gradient(ellipse at 50% 100%, #1b3553, #071426 65%);
+}
+
+.envelope {
+    width: 430px;
+    height: 270px;
+    position: relative;
+    margin: 25px auto;
+    cursor: pointer;
+    filter: drop-shadow(0 20px 30px #0007);
+}
+
+.env-body {
+    position: absolute;
+    inset: 0;
+    background: #e9d9c3;
+    border-radius: 8px;
+    z-index: 1;
+}
+
+.env-flap {
+    position: absolute;
+    inset: 0;
+    background: #d2bda2;
+    clip-path: polygon(0 0, 100% 0, 50% 58%);
+    transform-origin: top;
+    transition: transform .8s;
+    z-index: 3;
+}
+
+.env-front {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(145deg, #f0e3d0, #d6c1a7);
+    clip-path: polygon(0 0, 50% 58%, 100% 0, 100% 100%, 0 100%);
+    z-index: 4;
+}
+
+.seal {
+    position: absolute;
+    z-index: 5;
+    left: 50%;
+    top: 46%;
+    transform: translate(-50%, -50%);
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #e8a8b8, #a74f6c);
+    display: grid;
+    place-items: center;
+    color: white;
+    font-size: 25px;
+}
+
+.envelope.open .env-flap {
+    transform: rotateX(180deg);
+    z-index: 0;
+}
+
+.envelope.open .seal {
+    opacity: 0;
+}
+
+.letter {
+    display: none;
+    background: #fff8ed;
+    color: #493d39;
+    width: 720px;
+    max-height: 75vh;
+    overflow: auto;
+    padding: 40px;
+    margin: 0 auto;
+    border-radius: 4px;
+    box-shadow: 0 20px 60px #0008;
+    text-align: left;
+    position: relative;
+    z-index: 8;
+}
+
+.letter.visible {
+    display: block;
+    animation: fadeIn .7s ease;
+}
+
+.letter h3 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 45px;
+    color: #9b5369;
+    text-align: center;
+}
+
+.letter-copy {
+    white-space: pre-wrap;
+    line-height: 1.9;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 21px;
+}
+
+.signature-area {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    margin-top: 25px;
+}
+
+.sig-box {
+    border-top: 1px solid #b8a99a;
+    padding-top: 10px;
+}
+
+.sig-box label {
+    display: block;
+    font-size: 13px;
+    color: #76665d;
+    margin-bottom: 8px;
+}
+
+.sig-box input {
+    width: 100%;
+    padding: 9px;
+    border: 1px solid #d4c6b8;
+    border-radius: 6px;
+    background: #fffdf9;
+    color: #493d39;
+}
+
+canvas {
+    width: 100%;
+    height: 90px;
+    border: 1px dashed #c4b3a3;
+    border-radius: 6px;
+    background: #fffdf9;
+    touch-action: none;
+    margin-top: 8px;
+}
+
+.sig-tools button, .letter-actions button {
+    border: 1px solid #bca998;
+    background: #f5ece1;
+    color: #59463e;
+    border-radius: 6px;
+    padding: 7px 10px;
+    cursor: pointer;
+    margin-top: 7px;
+}
+
+.letter-actions {
+    text-align: center;
+    margin-top: 18px;
+}
+
+.letter-actions button.primary {
+    background: #9c5a70;
+    color: white;
+    border-color: #9c5a70;
+    padding: 10px 18px;
+}
+
+/* FINAL SCENE */
+
+.final-message {
+    font-family: 'Great Vibes', cursive;
+    font-size: 85px;
+    line-height: 1.15;
+    color: #fff0f4;
+    text-shadow: 0 0 25px #e8a7c355;
+}
+
+.final-heart {
+    font-size: 50px;
+    color: #e9a9bd;
+    animation: heartbeat 1.3s infinite;
+}
+
+/* NAVIGATION */
+
+.nav {
+    position: fixed;
+    bottom: 18px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 20;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    background: #071426bb;
+    border: 1px solid #ffffff25;
+    border-radius: 999px;
+    padding: 7px 12px;
+}
+
+.nav button, .music {
+    border: 0;
+    background: #ffffff12;
+    color: #f5f1ec;
+    padding: 9px 14px;
+    border-radius: 999px;
+    cursor: pointer;
+}
+
+.nav button:disabled {
+    opacity: .25;
+    cursor: default;
+}
+
+.dots {
+    color: #b7c5d5;
+    font-size: 12px;
+    letter-spacing: 3px;
+}
+
+.music {
+    position: fixed;
+    top: 16px;
+    right: 16px;
+    z-index: 30;
+    border: 1px solid #ffffff30;
+    background: #0b1b30cc;
+}
+</style>
+</head>
+
+<body>
+
+<button class="music" id="musicBtn">♫ Play music</button>
+
+<!-- SCENE 1 -->
+
+<section class="scene active" id="scene1">
+    <div class="stars"></div>
+    <div class="moon"></div>
+
+    <div class="hero">
+        <div class="eyebrow">A little celebration of us</div>
+
+        <h1>Happy Anniversary</h1>
+
+        <div class="subtitle">
+            A beautiful journey starts here.
+        </div>
+
+        <button class="heart-button" onclick="goTo(2)">♥</button>
+
+        <div class="hint">Tap the heart to begin</div>
+    </div>
+</section>
+
+<!-- SCENE 2 -->
+
+<section class="scene" id="scene2">
+    <div class="stars"></div>
+
+    <div class="topline">
+        Chapter One · Little moments, big memories
+    </div>
+
+    <div class="content">
+        <div class="eyebrow">Our memories</div>
+
+        <h2>Every little moment matters</h2>
+
+        <p class="lead">
+            Some conversations become memories.
+            Here are a few moments I never want to forget.
+        </p>
+
+        <div class="memories">
+
+            <div class="memory">
+                <div class="placeholder">Your first chat screenshot</div>
+                <small>One of my favourite moments</small>
+            </div>
+
+            <div class="memory">
+                <div class="placeholder">Another special memory</div>
+                <small>A memory worth keeping</small>
+            </div>
+
+            <div class="memory">
+                <div class="placeholder">One more screenshot</div>
+                <small>And many more to come</small>
+            </div>
+
+        </div>
+
+        <a class="linkedin" href="https://www.linkedin.com/" target="_blank">
+            in &nbsp; LinkedIn
+        </a>
+
+        <p class="hint">
+            Your chat screenshots can be added here later.
+        </p>
+    </div>
+</section>
+
+<!-- SCENE 3 -->
+
+<section class="scene" id="scene3">
+    <div class="stars"></div>
+    <div class="shooting"></div>
+    <div class="shooting"></div>
+    <div class="shooting"></div>
+
+    <div class="content">
+        <div class="eyebrow">Chapter Two · A wish for us</div>
+
+        <h2>Make a wish, my love</h2>
+
+        <p class="lead">
+            Another year of us, and so many beautiful moments
+            still waiting for us.
+        </p>
+
+        <div class="cake-wrap" onclick="cutCake()">
+            <div class="cake" id="cake">
+
+                <div class="candle">
+                    <div class="flame"></div>
+                </div>
+
+                <div class="cake-top"></div>
+                <div class="cake-middle"></div>
+                <div class="icing"></div>
+                <div class="cake-bottom"></div>
+
+            </div>
+        </div>
+
+        <button class="cutter" onclick="cutCake()">
+            ♡ Cut our cake
+        </button>
+
+        <p class="hint" id="cakeNote">
+            Tap the cake or button to make our wish.
+        </p>
+    </div>
+</section>
+
+<!-- SCENE 4 -->
+
+<section class="scene letter-scene" id="scene4">
+    <div class="stars"></div>
+    <div class="shooting"></div>
+    <div class="shooting"></div>
+    <div class="shooting"></div>
+
+    <div class="content">
+        <div class="eyebrow">Chapter Three · A promise</div>
+
+        <h2>There's a letter for you</h2>
+
+        <p class="lead">
+            A little something written from my heart.
+            Tap the seal to open it.
+        </p>
+
+        <div class="envelope" id="envelope" onclick="openLetter()">
+            <div class="env-body"></div>
+            <div class="env-flap"></div>
+            <div class="env-front"></div>
+            <div class="seal">♥</div>
+        </div>
+
+        <div class="letter" id="letter">
+
+            <h3>To my favourite person</h3>
+
+            <div class="letter-copy" id="letterCopy">My love,
+
+[Write your own letter here.]
+
+With all my love. ❤️</div>
+
+            <div class="signature-area">
+
+                <div class="sig-box">
+                    <label>Your signature</label>
+                    <input id="sig1" placeholder="Type your name">
+
+                    <div class="sig-tools">
+                        <button onclick="clearPad('pad1')">Clear drawing</button>
+                    </div>
+
+                    <canvas id="pad1"></canvas>
+                </div>
+
+                <div class="sig-box">
+                    <label>His signature</label>
+                    <input id="sig2" placeholder="His name">
+
+                    <div class="sig-tools">
+                        <button onclick="clearPad('pad2')">Clear drawing</button>
+                    </div>
+
+                    <canvas id="pad2"></canvas>
+                </div>
+
+            </div>
+
+            <div class="letter-actions">
+                <button class="primary" onclick="closeLetter()">
+                    Seal our letter ♥
+                </button>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- SCENE 5 -->
+
+<section class="scene" id="scene5">
+    <div class="stars"></div>
+    <div class="moon"></div>
+
+    <div class="hero">
+        <div class="eyebrow">
+            And this is only the beginning
+        </div>
+
+        <div class="final-message">
+            Thank you for coming<br>
+            into my life, baby.
+        </div>
+
+        <div class="final-heart">♥</div>
+
+        <p class="subtitle">
+            Here's to us, today and always.
+        </p>
+
+        <p class="hint">With all my love.</p>
+    </div>
+</section>
+
+<!-- NAVIGATION -->
+
+<div class="nav">
+    <button id="prevBtn" onclick="move(-1)" disabled>
+        ← Back
+    </button>
+
+    <span class="dots" id="dots">● ○ ○ ○ ○</span>
+
+    <button id="nextBtn" onclick="move(1)">
+        Next →
+    </button>
+</div>
+
+<script>
+
+/* PAGE NAVIGATION */
+
+let current = 1;
+
+function goTo(n) {
+
+    document.querySelectorAll('.scene').forEach(scene => {
+        scene.classList.remove('active');
+    });
+
+    document.getElementById('scene' + n).classList.add('active');
+
+    current = n;
+
+    document.getElementById('prevBtn').disabled = n === 1;
+
+    document.getElementById('nextBtn').disabled = n === 5;
+
+    document.getElementById('nextBtn').style.display =
+        n === 5 ? 'none' : 'inline-block';
+
+    document.getElementById('dots').textContent =
+        [1,2,3,4,5].map(i => i === n ? '●' : '○').join(' ');
+
+    window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+function move(delta) {
+    goTo(Math.max(1, Math.min(5, current + delta)));
+}
+
+
+/* CAKE CUTTING */
+
+function cutCake() {
+
+    const cake = document.getElementById('cake');
+
+    cake.classList.toggle('cut');
+
+    document.getElementById('cakeNote').textContent =
+        cake.classList.contains('cut')
+        ? 'Our wish is made. More sweet moments, always. ❤️'
+        : 'Tap the cake or button to make our wish.';
+}
+
+
+/* LETTER */
+
+function openLetter() {
+
+    const envelope = document.getElementById('envelope');
+
+    envelope.classList.add('open');
+
+    setTimeout(() => {
+        document.getElementById('letter').classList.add('visible');
+    }, 550);
+}
+
+function closeLetter() {
+
+    document.getElementById('letter').classList.remove('visible');
+
+    document.getElementById('envelope').classList.remove('open');
+
+    setTimeout(() => goTo(5), 650);
+}
+
+
+/* SIGNATURE DRAWING */
+
+function setupCanvas(id) {
+
+    const canvas = document.getElementById(id);
+
+    const ctx = canvas.getContext('2d');
+
+    const rect = canvas.getBoundingClientRect();
+
+    const ratio = window.devicePixelRatio || 1;
+
+    canvas.width = rect.width * ratio;
+    canvas.height = rect.height * ratio;
+
+    ctx.scale(ratio, ratio);
+
+    ctx.strokeStyle = '#684b53';
+    ctx.lineWidth = 2;
+    ctx.lineCap = 'round';
+
+    let drawing = false;
+
+    function getPosition(event) {
+        const r = canvas.getBoundingClientRect();
+
+        return {
+            x: event.clientX - r.left,
+            y: event.clientY - r.top
+        };
+    }
+
+    canvas.addEventListener('pointerdown', event => {
+
+        drawing = true;
+
+        canvas.setPointerCapture(event.pointerId);
+
+        const p = getPosition(event);
+
+        ctx.beginPath();
+        ctx.moveTo(p.x, p.y);
+
+    });
+
+    canvas.addEventListener('pointermove', event => {
+
+        if (!drawing) return;
+
+        const p = getPosition(event);
+
+        ctx.lineTo(p.x, p.y);
+
+        ctx.stroke();
+
+    });
+
+    ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(type => {
+        canvas.addEventListener(type, () => drawing = false);
+    });
+}
+
+function clearPad(id) {
+
+    const canvas = document.getElementById(id);
+
+    canvas.getContext('2d').clearRect(
+        0, 0, canvas.width, canvas.height
+    );
+}
+
+
+/* ORIGINAL BACKGROUND MUSIC */
+
+let audioCtx = null;
+let musicOn = false;
+let musicTimer = null;
+let noteIndex = 0;
+
+const melody = [
+    261.63, 329.63, 392.00, 329.63,
+    293.66, 349.23, 440.00, 349.23,
+    261.63, 329.63, 392.00, 523.25,
+    440.00, 392.00, 329.63, 293.66
+];
+
+function playNote(freq, when, duration) {
+
+    const oscillator = audioCtx.createOscillator();
+
+    const gain = audioCtx.createGain();
+
+    oscillator.type = 'sine';
+
+    oscillator.frequency.value = freq;
+
+    gain.gain.setValueAtTime(0.0001, when);
+
+    gain.gain.exponentialRampToValueAtTime(.045, when + .04);
+
+    gain.gain.exponentialRampToValueAtTime(
+        .0001, when + duration
+    );
+
+    oscillator.connect(gain);
+
+    gain.connect(audioCtx.destination);
+
+    oscillator.start(when);
+
+    oscillator.stop(when + duration + .03);
+}
+
+function startMusic() {
+
+    audioCtx = audioCtx || new (
+        window.AudioContext || window.webkitAudioContext
+    )();
+
+    audioCtx.resume();
+
+    musicOn = true;
+
+    function tick() {
+
+        if (!musicOn) return;
+
+        const now = audioCtx.currentTime;
+
+        const frequency = melody[noteIndex % melody.length];
+
+        playNote(frequency, now, 1.25);
+
+        if (noteIndex % 4 === 0) {
+            playNote(frequency / 2, now, .95);
+        }
+
+        noteIndex++;
+
+        musicTimer = setTimeout(tick, 650);
+    }
+
+    tick();
+
+    document.getElementById('musicBtn').textContent =
+        '♫ Pause music';
+}
+
+function stopMusic() {
+
+    musicOn = false;
+
+    clearTimeout(musicTimer);
+
+    document.getElementById('musicBtn').textContent =
+        '♫ Play music';
+}
+
+document.getElementById('musicBtn').addEventListener('click', () => {
+
+    if (musicOn) {
+        stopMusic();
+    } else {
+        startMusic();
+    }
+
+});
+
+
+/* INITIALISE SIGNATURE CANVASES */
+
+window.addEventListener('load', () => {
+
+    setupCanvas('pad1');
+
+    setupCanvas('pad2');
+
+});
+
+</script>
+
+</body>
+</html>
